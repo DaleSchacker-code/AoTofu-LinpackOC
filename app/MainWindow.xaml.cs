@@ -92,8 +92,8 @@ public sealed partial class MainWindow : Window
         args.Cancel = true;
         var dialog = new ContentDialog
         {
-            XamlRoot = Content.XamlRoot, Title = "テスト中です", Content = "テストを止めて閉じますか？この回は記録されません。",
-            PrimaryButtonText = "止めて閉じる", CloseButtonText = "続ける", DefaultButton = ContentDialogButton.Close,
+            XamlRoot = Content.XamlRoot, Title = "Test läuft", Content = "Möchten Sie den Test abbrechen und die Anwendung schließen? Dieser Durchlauf wird nicht gespeichert.",
+            PrimaryButtonText = "Abbrechen und schließen", CloseButtonText = "Weiter testen", DefaultButton = ContentDialogButton.Close,
             RequestedTheme = ((FrameworkElement)Content).ActualTheme,
         };
         if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;

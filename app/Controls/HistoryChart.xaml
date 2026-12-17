@@ -12,7 +12,7 @@
                 <TextBlock x:Name="TipText" Style="{StaticResource CaptionTextBlockStyle}" />
             </Border>
         </Canvas>
-        <TextBlock x:Name="EmptyText" Text="実行すると、OC設定ごとのスコアをここで比較できます" Style="{StaticResource Caption2}"
+        <TextBlock x:Name="EmptyText" Text="Nach einem Test können Sie hier die Ergebnisse verschiedener OC-Einstellungen vergleichen." Style="{StaticResource Caption2}"
                    HorizontalAlignment="Center" VerticalAlignment="Center" />
         <Line x:Name="GridProto" Stroke="{ThemeResource DividerStrokeColorDefaultBrush}" Visibility="Collapsed" />
         <TextBlock x:Name="TickProto" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Visibility="Collapsed" />

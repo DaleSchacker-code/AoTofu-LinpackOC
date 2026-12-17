@@ -46,10 +46,10 @@ public sealed class RunRecord
     [JsonIgnore] public string GflopsText => Gflops > 0 ? Gflops.ToString("0.0") : "--";
     [JsonIgnore] public string SecondsText => Seconds > 0 ? Seconds.ToString("0.000") : "--";
     [JsonIgnore] public string SizeText => IsPyPrime ? $"{Size} × {RunTimes.Count}" : Mode;
-    [JsonIgnore] public string CoreLabel => Core is { } c ? $"コア {c}" : "--";
+    [JsonIgnore] public string CoreLabel => Core is { } c ? $"Kern {c}" : "--";
     [JsonIgnore] public string WattsText => PeakWatts is { } w ? $"{w:0} W" : "--";
     [JsonIgnore] public string MhzText => AverageMhz is { } m ? $"{m / 1000:0.00} GHz" : "--";
-    [JsonIgnore] public string VerdictText => Verdict switch { State.Pass => "合格", State.Warn => "要確認", _ => "不安定" };
+    [JsonIgnore] public string VerdictText => Verdict switch { State.Pass => "Bestanden", State.Warn => "Prüfung erforderlich", _ => "Instabil" };
     [JsonIgnore] public bool IsPass => Verdict == State.Pass;
     [JsonIgnore] public bool IsWarn => Verdict == State.Warn;
     [JsonIgnore] public bool IsFail => Verdict == State.Fail;
@@ -59,21 +59,21 @@ public sealed class RunRecord
     {
         $"Linpack OC {version} / {Time:yyyy-MM-dd HH:mm}",
         $"CPU: {cpu}",
-        $"{Mode} N={N:#,0} / {Library} / {Threads}スレッド",
-        $"結果: {VerdictText}" + (Summary != "" ? $"（{Summary}）" : ""),
-        $"性能: {GflopsText} GFLOPS" + (Seconds > 0 ? $" / {Seconds:0.00} 秒" : "") + (Residual is { } r && r < 1e90 ? $" / 残差 {r:0.0000}" : ""),
-        $"全コア平均クロック: {MhzText} / 最大電力: {WattsText}",
-        Note != "" ? $"メモ: {Note}" : "",
+        $"{Mode} N={N:#,0} / {Library} / {Threads} Threads",
+        $"Ergebnis: {VerdictText}" + (Summary != "" ? $"({Summary})" : ""),
+        $"Leistung: {GflopsText} GFLOPS" + (Seconds > 0 ? $" / {Seconds:0.00} s" : "") + (Residual is { } r && r < 1e90 ? $" / Residuum {r:0.0000}" : ""),
+        $"Durchschnittlicher Kerntakt: {MhzText} / Maximale Leistungsaufnahme: {WattsText}",
+        Note != "" ? $"Notiz: {Note}" : "",
     }.Where(s => s != ""));
 
     string PrimeShareText(string cpu, string version) => string.Join(Environment.NewLine, new[]
     {
         $"Linpack OC {version} / {Time:yyyy-MM-dd HH:mm}",
         $"CPU: {cpu}",
-        $"PYPrime 2.2 {Size} × {RunTimes.Count}回" + (Core is { } c ? $" / コア {c}" : ""),
-        $"結果: {VerdictText}" + (Summary != "" ? $"（{Summary}）" : ""),
-        $"平均タイム: {SecondsText} 秒" + (RunTimes.Count > 1 ? $"（各回 {string.Join(" / ", RunTimes.Select(t => t.ToString("0.000")))}）" : ""),
-        Note != "" ? $"メモ: {Note}" : "",
+        $"PYPrime 2.2 {Size} × {RunTimes.Count} Durchläufe" + (Core is { } c ? $" / Kern {c}" : ""),
+        $"Ergebnis: {VerdictText}" + (Summary != "" ? $"({Summary})" : ""),
+        $"Durchschnittszeit: {SecondsText} s" + (RunTimes.Count > 1 ? $" (je Lauf {string.Join(" / ", RunTimes.Select(t => t.ToString("0.000")))})" : ""),
+        Note != "" ? $"Notiz: {Note}" : "",
     }.Where(s => s != ""));
 }
 
@@ -97,13 +97,13 @@ public sealed class History
         }
         catch (JsonException)
         {
-            Problem = "履歴ファイルが壊れていたため、history.json.broken に退避して新しく始めます。";
+            Problem = "Die Verlaufsdatei war beschädigt. Sie wurde als history.json.broken gesichert; der Verlauf wird neu angelegt.";
             try { File.Move(FilePath, FilePath + ".broken", true); }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
-            Problem = $"履歴を読み込めません: {e.Message}";
+            Problem = $"Verlauf kann nicht geladen werden: {e.Message}";
         }
     }
 
@@ -135,7 +135,7 @@ public sealed class History
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
-            Problem = $"履歴を保存できません: {e.Message}";
+            Problem = $"Verlauf kann nicht gespeichert werden: {e.Message}";
         }
     }
 
@@ -183,7 +183,7 @@ public sealed class History
         ClearRunning();
         if (pending?.Run is not { } run || !SystemInfo.WentDownAfter(run.Time)) return null;
         run.Verdict = State.Fail;
-        run.Summary = $"{pending.Stage}に PC が落ちました。";
+        run.Summary = $"{pending.Stage} – der PC ist abgestürzt.";
         Add(run);
         return run;
     }
@@ -204,13 +204,13 @@ public sealed class History
     {
         var known = Runs.Where(r => r.IsLinpack && r.N == run.N && r.Threads == run.Threads && r.Library == run.Library && r.Format == run.Format && r.Verdict != State.Fail && r.Hash != "")
                         .GroupBy(r => r.Hash).OrderByDescending(g => g.Count()).ToList();
-        if (known.Count == 0) return (State.Pass, "基準を記録", "次回からこの結果と照合します");
+        if (known.Count == 0) return (State.Pass, "Referenz gespeichert", "Ab dem nächsten Lauf wird dieses Ergebnis zum Vergleich verwendet.");
         int top = known[0].Count();
         int same = known.FirstOrDefault(g => g.Key == run.Hash)?.Count() ?? 0;
-        if (same == top) return (State.Pass, "一致", $"過去 {same} 回と完全に同じ結果");
-        if (same > 0) return (State.Warn, "不一致", "過去の結果が2通りに分かれています。もう一度実行を");
+        if (same == top) return (State.Pass, "Übereinstimmung", $"Exakt dasselbe Ergebnis wie in {same} früheren Läufen");
+        if (same > 0) return (State.Warn, "Keine Übereinstimmung", "Frühere Ergebnisse unterscheiden sich. Führen Sie den Test erneut aus.");
         return top >= 2
-            ? (State.Fail, "不一致", $"過去 {top} 回の結果と異なります")
-            : (State.Warn, "不一致", "前回と結果が異なります。もう一度実行を");
+            ? (State.Fail, "Keine Übereinstimmung", $"Weicht von den Ergebnissen der letzten {top} Läufe ab")
+            : (State.Warn, "Keine Übereinstimmung", "Das Ergebnis weicht vom letzten Lauf ab. Führen Sie den Test erneut aus.");
     }
 }

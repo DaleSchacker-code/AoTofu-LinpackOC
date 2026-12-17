@@ -44,24 +44,24 @@
                         </StackPanel>
                         <StackPanel Grid.Row="1" VerticalAlignment="Center" Spacing="8" Margin="0,16">
                             <c:Gauge x:Name="Gauge" />
-                            <TextBlock x:Name="PhaseText" HorizontalAlignment="Center" Text="準備完了" Style="{StaticResource BodyTextBlockStyle}"
+                            <TextBlock x:Name="PhaseText" HorizontalAlignment="Center" Text="Bereit" Style="{StaticResource BodyTextBlockStyle}"
                                        TextAlignment="Center" TextWrapping="Wrap" />
-                            <ProgressBar x:Name="Progress" Maximum="1" Opacity="0" AutomationProperties.Name="テストの進み具合" />
+                            <ProgressBar x:Name="Progress" Maximum="1" Opacity="0" AutomationProperties.Name="Testfortschritt" />
                         </StackPanel>
                         <StackPanel Grid.Row="2" Spacing="12" MaxWidth="560">
                             <StackPanel Spacing="2">
                                 <SelectorBar x:Name="ModeBar" HorizontalAlignment="Center" SelectionChanged="ModeBar_SelectionChanged"
-                                             AutomationProperties.Name="テストの重さ">
-                                    <SelectorBarItem Text="クイック" ToolTipService.ToolTip="小さな問題で手早く確認します" />
-                                    <SelectorBarItem Text="標準" IsSelected="True" ToolTipService.ToolTip="ふだんの確認に。数秒から十数秒で終わります" />
-                                    <SelectorBarItem Text="高負荷" ToolTipService.ToolTip="大きな問題で長めに負荷をかけます。メモリーを多く使います" />
+                                             AutomationProperties.Name="Testumfang">
+                                    <SelectorBarItem Text="Schnell" ToolTipService.ToolTip="Kurzer Test mit einer kleinen Problemgröße." />
+                                    <SelectorBarItem Text="Standard" IsSelected="True" ToolTipService.ToolTip="Für den regulären Kurztest. Dauer: wenige bis einige Sekunden." />
+                                    <SelectorBarItem Text="Hohe Last" ToolTipService.ToolTip="Längerer Belastungstest mit großer Problemgröße und hohem Speicherbedarf." />
                                 </SelectorBar>
                                 <TextBlock x:Name="ModeText" Style="{StaticResource Caption2}" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" />
                             </StackPanel>
                             <Button x:Name="RunButton" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Stretch" Height="52" CornerRadius="8"
-                                    FontSize="16" FontWeight="SemiBold" Content="テスト開始" Click="RunButton_Click" />
-                            <TextBox x:Name="NoteBox" PlaceholderText="OC設定のメモ（例: CO -20、5600MHz）" MaxLength="60"
-                                     AutomationProperties.Name="OC設定のメモ" ToolTipService.ToolTip="次のテスト結果と一緒に記録されます" />
+                                    FontSize="16" FontWeight="SemiBold" Content="Test starten" Click="RunButton_Click" />
+                            <TextBox x:Name="NoteBox" PlaceholderText="Notiz zu den OC-Einstellungen (z. B. CO -20, 5600 MHz)" MaxLength="60"
+                                     AutomationProperties.Name="Notiz zu den OC-Einstellungen" ToolTipService.ToolTip="Wird zusammen mit dem nächsten Testergebnis gespeichert." />
                         </StackPanel>
                     </Grid>
                 </Grid>
@@ -94,23 +94,23 @@
                                 <ProgressRing x:Name="Ring" Width="44" Height="44" IsActive="False" />
                             </Grid>
                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                <TextBlock x:Name="VerdictTitle" Style="{StaticResource SubtitleTextBlockStyle}" Text="まだテストしていません" TextWrapping="Wrap"
+                                <TextBlock x:Name="VerdictTitle" Style="{StaticResource SubtitleTextBlockStyle}" Text="Noch kein Test ausgeführt" TextWrapping="Wrap"
                                            AutomationProperties.LiveSetting="Assertive" />
                                 <TextBlock x:Name="VerdictDetail" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"
-                                           Text="ボタンを押すと、LINPACK を1回だけ実行して安定性を判定します。" IsTextSelectionEnabled="True" />
+                                           Text="Mit einem Klick wird LINPACK einmal ausgeführt und die Stabilität bewertet." IsTextSelectionEnabled="True" />
                             </StackPanel>
-                            <Button x:Name="CopyButton" Grid.Column="2" Content="結果をコピー" VerticalAlignment="Top" Visibility="Collapsed"
-                                    Click="CopyButton_Click" ToolTipService.ToolTip="掲示板やメモに貼り付けられる文章でコピーします" />
+                            <Button x:Name="CopyButton" Grid.Column="2" Content="Ergebnis kopieren" VerticalAlignment="Top" Visibility="Collapsed"
+                                    Click="CopyButton_Click" ToolTipService.ToolTip="Kopiert das Ergebnis in einem Format zum Einfügen in Foren oder Notizen." />
                         </Grid>
                         <Grid x:Name="CheckGrid" ColumnSpacing="12" RowSpacing="12">
-                            <c:CheckTile x:Name="ResidualCheck" Label="計算精度" Hint="LINPACK の残差を検証"
-                                         ToolTipService.ToolTip="解いた答えを元の式に戻して誤差を測ります。HPL の基準（16 未満）を超えたら計算ミスです。" />
-                            <c:CheckTile x:Name="CoreCheck" Label="コア間の一致" Hint="全コアで同じ計算を照合"
-                                         ToolTipService.ToolTip="同じ問題を1コアずつ最高クロックで解き、答えがビット単位で一致するかを比べます。違うコアがあれば、そのコアの設定（Curve Optimizer など）が不安定です。" />
-                            <c:CheckTile x:Name="RepeatCheck" Label="再現性" Hint="過去の結果とビット単位で照合"
-                                         ToolTipService.ToolTip="安定した CPU は同じ計算で毎回まったく同じ答えを出します。過去の結果と1ビットでも違えば、残差では見つからない小さな計算ミスです。" />
-                            <c:CheckTile x:Name="WheaCheck" Label="ハードウェアエラー" Hint="Windows の WHEA ログを確認"
-                                         ToolTipService.ToolTip="テスト中に Windows が記録したハードウェアエラーを数えます。CPU やメモリーの訂正エラーは不安定のサインです。" />
+                            <c:CheckTile x:Name="ResidualCheck" Label="Rechengenauigkeit" Hint="Prüft den LINPACK-Residuumfehler"
+                                         ToolTipService.ToolTip="Setzt das berechnete Ergebnis in die ursprüngliche Gleichung ein und misst den Fehler. Ein Wert über dem HPL-Grenzwert (16) weist auf einen Rechenfehler hin." />
+                            <c:CheckTile x:Name="CoreCheck" Label="Übereinstimmung der Kerne" Hint="Vergleicht dieselbe Berechnung auf allen Kernen"
+                                         ToolTipService.ToolTip="Dieselbe Aufgabe wird einzeln auf jedem Kern mit maximalem Takt berechnet. Die Ergebnisse müssen bitgenau übereinstimmen. Abweichungen weisen auf instabile Einstellungen des betreffenden Kerns hin (z. B. Curve Optimizer)." />
+                            <c:CheckTile x:Name="RepeatCheck" Label="Reproduzierbarkeit" Hint="Bitgenauer Vergleich mit früheren Ergebnissen"
+                                         ToolTipService.ToolTip="Eine stabile CPU liefert bei derselben Berechnung immer exakt dasselbe Ergebnis. Bereits eine Abweichung um ein Bit weist auf einen Rechenfehler hin, den die Residuenprüfung möglicherweise nicht erkennt." />
+                            <c:CheckTile x:Name="WheaCheck" Label="Hardwarefehler" Hint="Prüft das Windows-WHEA-Protokoll"
+                                         ToolTipService.ToolTip="Zählt die von Windows während des Tests protokollierten Hardwarefehler. Korrigierte CPU- oder Speicherfehler sind ein Hinweis auf Instabilität." />
                         </Grid>
                     </StackPanel>
                 </Border>
@@ -118,13 +118,13 @@
                 <!-- live charts -->
                 <Grid x:Name="ChartGrid" Grid.Row="1" ColumnSpacing="16" RowSpacing="16">
                     <Border x:Name="GflopsCard" Style="{StaticResource Card}" Padding="16">
-                        <c:LineChart x:Name="GflopsChart" Title="演算性能" Unit="GFLOPS" EmptyMax="1000" />
+                        <c:LineChart x:Name="GflopsChart" Title="Rechenleistung" Unit="GFLOPS" EmptyMax="1000" />
                     </Border>
                     <Border x:Name="ClockCard" Style="{StaticResource Card}" Padding="16">
-                        <c:LineChart x:Name="ClockChart" Title="クロック" Unit="GHz" ValueFormat="0.00" ZeroBased="False" EmptyMin="4" EmptyMax="6" />
+                        <c:LineChart x:Name="ClockChart" Title="Takt" Unit="GHz" ValueFormat="0.00" ZeroBased="False" EmptyMin="4" EmptyMax="6" />
                     </Border>
                     <Border x:Name="PowerCard" Style="{StaticResource Card}" Padding="16">
-                        <c:LineChart x:Name="PowerChart" Title="CPU電力" Unit="W" EmptyMax="200" />
+                        <c:LineChart x:Name="PowerChart" Title="CPU-Leistungsaufnahme" Unit="W" EmptyMax="200" />
                     </Border>
                 </Grid>
 
@@ -136,7 +136,7 @@
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Text="コア別チェック" Style="{StaticResource SectionTitle}" />
+                            <TextBlock Text="Kernprüfung" Style="{StaticResource SectionTitle}" />
                             <TextBlock x:Name="CoreNote" Grid.Column="1" Style="{StaticResource Caption2}" HorizontalAlignment="Right" VerticalAlignment="Center"
                                        TextTrimming="CharacterEllipsis" />
                         </Grid>
@@ -154,10 +154,10 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <StackPanel Orientation="Horizontal" Spacing="12">
-                            <TextBlock Text="スコアの推移" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" />
+                            <TextBlock Text="Leistungsentwicklung" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" />
                             <TextBlock x:Name="HistoryNote" Style="{StaticResource Caption2}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                         </StackPanel>
-                        <Button x:Name="ClearButton" Grid.Column="1" Content="履歴を消去" Click="ClearButton_Click" />
+                        <Button x:Name="ClearButton" Grid.Column="1" Content="Verlauf löschen" Click="ClearButton_Click" />
                     </Grid>
                     <Grid x:Name="HistoryGrid" ColumnSpacing="24" RowSpacing="16">
                         <c:HistoryChart x:Name="HistoryChart" />
@@ -172,15 +172,15 @@
                                     <ColumnDefinition Width="72" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Text="日時" Style="{StaticResource Caption2}" />
-                                <TextBlock Grid.Column="1" Text="判定" Style="{StaticResource Caption2}" />
+                                <TextBlock Text="Datum/Uhrzeit" Style="{StaticResource Caption2}" />
+                                <TextBlock Grid.Column="1" Text="Bewertung" Style="{StaticResource Caption2}" />
                                 <TextBlock Grid.Column="2" Text="GFLOPS" Style="{StaticResource Caption2}" TextAlignment="Right" />
-                                <TextBlock Grid.Column="3" Text="モード" Margin="8,0,0,0" Style="{StaticResource Caption2}" />
-                                <TextBlock Grid.Column="4" Text="電力" Style="{StaticResource Caption2}" TextAlignment="Right" />
-                                <TextBlock Grid.Column="5" Text="クロック" Style="{StaticResource Caption2}" TextAlignment="Right" />
-                                <TextBlock Grid.Column="6" Text="メモ" Style="{StaticResource Caption2}" />
+                                <TextBlock Grid.Column="3" Text="Modus" Margin="8,0,0,0" Style="{StaticResource Caption2}" />
+                                <TextBlock Grid.Column="4" Text="Leistung" Style="{StaticResource Caption2}" TextAlignment="Right" />
+                                <TextBlock Grid.Column="5" Text="Takt" Style="{StaticResource Caption2}" TextAlignment="Right" />
+                                <TextBlock Grid.Column="6" Text="Notiz" Style="{StaticResource Caption2}" />
                             </Grid>
-                            <ListView x:Name="HistoryList" SelectionMode="None" Height="150" AutomationProperties.Name="テスト履歴">
+                            <ListView x:Name="HistoryList" SelectionMode="None" Height="150" AutomationProperties.Name="Testverlauf">
                                 <ListView.ItemContainerStyle>
                                     <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
                                         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
@@ -193,8 +193,8 @@
                                               AutomationProperties.Name="{x:Bind Summary}">
                                             <Grid.ContextFlyout>
                                                 <MenuFlyout>
-                                                    <MenuFlyoutItem Text="結果をコピー" Click="CopyRun_Click" />
-                                                    <MenuFlyoutItem Text="この記録を削除" Click="DeleteRun_Click" />
+                                                    <MenuFlyoutItem Text="Ergebnis kopieren" Click="CopyRun_Click" />
+                                                    <MenuFlyoutItem Text="Diesen Eintrag löschen" Click="DeleteRun_Click" />
                                                 </MenuFlyout>
                                             </Grid.ContextFlyout>
                                             <Grid.ColumnDefinitions>
@@ -224,7 +224,7 @@
                                     </DataTemplate>
                                 </ListView.ItemTemplate>
                             </ListView>
-                            <TextBlock Text="右クリックで、記録のコピーや削除ができます" Style="{StaticResource Caption2}" Margin="16,0,0,0" />
+                            <TextBlock Text="Per Rechtsklick können Sie Einträge kopieren oder löschen." Style="{StaticResource Caption2}" Margin="16,0,0,0" />
                         </StackPanel>
                     </Grid>
                 </StackPanel>
@@ -233,11 +233,11 @@
             <!-- about -->
             <StackPanel x:Name="Footer" Grid.Row="4" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="4" Margin="4,12,0,0">
                 <TextBlock x:Name="VersionText" Style="{StaticResource Caption2}" VerticalAlignment="Center" Margin="0,0,8,0" />
-                <HyperlinkButton Content="判定の見かた" Click="HelpButton_Click" />
-                <HyperlinkButton Content="データの保存先" Click="DataFolder_Click" />
-                <HyperlinkButton Content="ライセンス" Click="Licenses_Click" />
-                <HyperlinkButton Content="最新版（GitHub）" NavigateUri="https://github.com/AoTofu/LinpackOC/releases/latest"
-                                 ToolTipService.ToolTip="新しいバージョンや使い方を確認できます" />
+                <HyperlinkButton Content="Erläuterung der Bewertung" Click="HelpButton_Click" />
+                <HyperlinkButton Content="Speicherort der Daten" Click="DataFolder_Click" />
+                <HyperlinkButton Content="Lizenzen" Click="Licenses_Click" />
+                <HyperlinkButton Content="Neueste Version (GitHub)" NavigateUri="https://github.com/AoTofu/LinpackOC/releases/latest"
+                                 ToolTipService.ToolTip="Hier finden Sie neue Versionen und Hinweise zur Verwendung." />
             </StackPanel>
         </Grid>
     </ScrollViewer>

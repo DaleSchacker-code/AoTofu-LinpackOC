@@ -14,7 +14,7 @@ public sealed partial class PrimePage : Page
 {
     sealed record Mode(string Name, string Size, int Runs);
 
-    static readonly Mode[] Modes = [new("クイック", "1B", 3), new("標準", "2B", 7), new("高負荷", "32B", 1)];
+    static readonly Mode[] Modes = [new("Schnell", "1B", 3), new("Standard", "2B", 7), new("Hohe Last", "32B", 1)];
     const ulong MemoryMargin = 1UL << 30;
     const double SpreadLimit = 2.0;     // % (standard deviation / mean) above which the timing is disturbed
     const double StartLimit = 45;       // s until the first progress line, else PYPrime could not start
@@ -46,12 +46,12 @@ public sealed partial class PrimePage : Page
         CpuText.Text = cpuName;
         VersionText.Text = $"Linpack OC {SystemInfo.AppVersion}";
         (lp, core) = PyPrime.BestCore();
-        CoreText.Text = $"PYPrime 2.2 ・ コア {core} で実行";
-        CoreCheck.Set(State.Idle, $"コア {core}", "Windows が選んだ最速のコア");
+        CoreText.Text = $"PYPrime 2.2 · Kern {core} – Ausführung";
+        CoreCheck.Set(State.Idle, $"Kern {core}", "Von Windows ausgewählter schnellster Kern");
         ModeBar.SelectedItem = ModeBar.Items[Math.Clamp(settings.PrimeMode, 0, Modes.Length - 1)];
-        RunChart.XLabel = x => $"{x:0} 回目";
+        RunChart.XLabel = x => $"Durchlauf {x:0}";
         HistoryChart.Value = r => r.Seconds;
-        HistoryChart.Describe = r => $"{r.SecondsText} 秒（{r.SizeText}）\n{r.CoreLabel}";
+        HistoryChart.Describe = r => $"{r.SecondsText} s ({r.SizeText})\n{r.CoreLabel}";
         SetVerdict(State.Idle, VerdictTitle.Text, VerdictDetail.Text);
         hangTimer.Tick += (_, _) => CheckHang();
         SizeChanged += (_, e) => ApplyLayout(e.NewSize.Width);
@@ -62,8 +62,8 @@ public sealed partial class PrimePage : Page
             {
                 exeMissing = true;
                 RunButton.IsEnabled = false;
-                ShowNotice(InfoBarSeverity.Error, "PYPrime が見つかりません",
-                    "PYPrime.exe がありません。セキュリティソフトに隔離されていないか確認し、アプリを再インストールしてください。");
+                ShowNotice(InfoBarSeverity.Error, "PYPrime wurde nicht gefunden",
+                    "PYPrime.exe fehlt. Prüfen Sie, ob Ihre Sicherheitssoftware die Datei unter Quarantäne gestellt hat, und installieren Sie die Anwendung gegebenenfalls neu.");
             }
             if (Args.Contains("--prime") && Args.Contains("--run")) _ = RunAsync();
         };
@@ -87,10 +87,10 @@ public sealed partial class PrimePage : Page
 
     public void ShowCrash(RunRecord crash)
     {
-        PhaseText.Text = "前回は PC が落ちました";
+        PhaseText.Text = "Der PC ist beim letzten Test abgestürzt";
         shown = crash;
-        SetVerdict(State.Fail, "不安定：前回のテスト中に PC が落ちました",
-            $"{crash.Time:MM/dd HH:mm} の PYPrime {crash.Size} で、{crash.Summary} メモリーの OC 設定を緩めてください。（自分でリセットした場合も含みます）");
+        SetVerdict(State.Fail, "Instabil: Der PC ist während des letzten Tests abgestürzt",
+            $"Der PC ist beim PYPrime-Test {crash.Size} am {crash.Time:dd.MM HH:mm} abgestürzt: {crash.Summary} Lockern Sie die Speicher-OC-Einstellungen. (Dies gilt auch bei einem manuell ausgelösten Reset.)");
         ShowMode();
     }
 
@@ -163,7 +163,7 @@ public sealed partial class PrimePage : Page
 
     async void ClearButton_Click(object sender, RoutedEventArgs e)
     {
-        var dialog = Dialog("PYPrime の履歴を消去しますか？", "タイムの推移と自己ベストが消えます。LINPACK の履歴は残ります。", "消去", "キャンセル");
+        var dialog = Dialog("Möchten Sie den PYPrime-Verlauf löschen?", "Der Zeitverlauf und der persönliche Bestwert werden gelöscht. Der LINPACK-Verlauf bleibt erhalten.", "Löschen", "Abbrechen");
         if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;
         history.Clear(RunRecord.PyPrime);
         ShowMode();
@@ -182,7 +182,7 @@ public sealed partial class PrimePage : Page
     async void DeleteRun_Click(object sender, RoutedEventArgs e)
     {
         if ((sender as FrameworkElement)?.DataContext is not RunRecord r || running) return;
-        var dialog = Dialog("この記録を削除しますか？", $"{r.TimeText} の PYPrime {r.SizeText}（{r.VerdictText}、{r.SecondsText} 秒）", "削除", "キャンセル");
+        var dialog = Dialog("Möchten Sie diesen Eintrag löschen?", $"{r.TimeText} – PYPrime {r.SizeText} ({r.VerdictText}, {r.SecondsText} s)", "Löschen", "Abbrechen");
         if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;
         history.Remove(r);
         ShowMode();
@@ -193,7 +193,7 @@ public sealed partial class PrimePage : Page
         var data = new DataPackage();
         data.SetText(r.ToShareText(cpuName, SystemInfo.AppVersion));
         Clipboard.SetContent(data);
-        ShowNotice(InfoBarSeverity.Success, "コピーしました", "テスト結果をクリップボードにコピーしました。");
+        ShowNotice(InfoBarSeverity.Success, "Kopiert", "Das Testergebnis wurde in die Zwischenablage kopiert.");
     }
 
     async void HelpButton_Click(object sender, RoutedEventArgs e)
@@ -201,15 +201,15 @@ public sealed partial class PrimePage : Page
         var text = new TextBlock
         {
             TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true, Margin = new Thickness(0, 0, 20, 0), Text = string.Join("\n\n",
-                "PYPrime は、素数を計算する時間でメモリーの速さを測るベンチマークです。主にメモリーのレイテンシー（クロックとタイミング）で結果が変わるので、メモリーの OC やタイミング調整の効果を確かめるのに向いています。タイムは小さいほど速く、1コアだけを使います。",
-                "このアプリは公式の PYPrime 2.2 をそのまま実行しているので、タイムはほかの人が公開している PYPrime 2.2 のスコアと比べられます。比べるときは「標準」（2B を7回、PYPrime の既定の設定）を使ってください。",
-                "クイック: 1B を3回。高負荷: 32B を1回（約4 GB のメモリーを使い、時間もかかります）。",
-                "実行コア: Windows が最も速いと判定しているコア（Ryzen の「星付きコア」、Intel では P コア）に固定し、優先度を「高」にして実行します。PYPrime の作者が勧めている実行方法です。",
-                "判定: 毎回の答え（見つけた最大の素数）が正しいか、テスト中に Windows がハードウェアエラーを記録しなかったか、PC や PYPrime が落ちなかったかを確かめます。タイムが大きくばらついたときは、ほかのアプリの負荷が混ざっているので「要確認」になります。",
-                "注意: PYPrime は短時間のベンチマークで、メモリーの安定性を保証するものではありません。メモリーの OC 設定を決めるときは、長時間のメモリーテストでも確認してください。",
-                "PYPrime は Jaakko P. さんが MIT License で公開しているソフトウェアです（github.com/mbntr/PYPrime-2.x）。"),
+                "PYPrime misst die Speicherleistung anhand der Zeit, die für Primzahlberechnungen benötigt wird. Das Ergebnis hängt vor allem von der Speicherlatenz (Takt und Timings) ab und eignet sich daher zum Vergleich von Speicher-OC und Timing-Anpassungen. Kürzere Laufzeiten sind besser; verwendet wird nur ein CPU-Kern.",
+                "Diese Anwendung führt das offizielle PYPrime 2.2 unverändert aus. Die Laufzeiten sind daher mit veröffentlichten PYPrime-2.2-Ergebnissen vergleichbar. Verwenden Sie für Vergleiche den Modus „Standard“ (2B, 7 Durchläufe; Standardeinstellung von PYPrime).",
+                "Schnell: 1B in 3 Durchläufen. Hohe Last: 32B in einem Durchlauf (benötigt etwa 4 GB Arbeitsspeicher und dauert länger).",
+                "Verwendeter Kern: Der von Windows als schnellste eingestufte Kern (bei Ryzen ein bevorzugter Kern, bei Intel ein P-Kern) wird fest zugewiesen. Die Prozesspriorität wird auf „Hoch“ gesetzt. Dies entspricht der Empfehlung des PYPrime-Autors.",
+                "Bewertung: Geprüft werden die Richtigkeit jedes Ergebnisses (der gefundenen größten Primzahl), von Windows protokollierte Hardwarefehler sowie Abstürze von PC oder PYPrime. Bei stark schwankenden Laufzeiten wird das Ergebnis als „Prüfung erforderlich“ markiert, da möglicherweise andere Anwendungen die Messung beeinflusst haben.",
+                "Hinweis: PYPrime ist ein Kurzbenchmark und garantiert keine Speicherstabilität. Prüfen Sie Speichereinstellungen zusätzlich mit einem längeren Speichertest.",
+                "PYPrime ist eine von Jaakko P. unter der MIT-Lizenz veröffentlichte Software (github.com/mbntr/PYPrime-2.x)."),
         };
-        var dialog = Dialog("PYPrime について", null, null, "閉じる");
+        var dialog = Dialog("Über PYPrime", null, null, "Schließen");
         dialog.Content = new ScrollViewer { Content = text, MaxHeight = 460 };
         await dialog.ShowAsync();
     }
@@ -227,7 +227,7 @@ public sealed partial class PrimePage : Page
         try { Process.Start(new ProcessStartInfo(path) { UseShellExecute = true }); }
         catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or FileNotFoundException)
         {
-            ShowNotice(InfoBarSeverity.Warning, "開けません", path);
+            ShowNotice(InfoBarSeverity.Warning, "Kann nicht geöffnet werden", path);
         }
     }
 
@@ -244,17 +244,17 @@ public sealed partial class PrimePage : Page
         var m = Selected;
         ulong need = PyPrime.SieveBytes(m.Size);
         var parts = new List<string>();
-        if (history.LastPrime(m.Size) is { } last) parts.Add($"約{last.RunTimes.Average() * m.Runs + 2:0}秒");
-        parts.Add($"{m.Size} × {m.Runs}回");
-        parts.Add(need >= 1UL << 30 ? $"メモリー {need / 1e9:0.0} GB" : $"メモリー {need / 1e6:0} MB");
-        if (need + MemoryMargin > SystemInfo.AvailableMemory) parts.Add("空きメモリー不足");
-        ModeText.Text = string.Join(" ・ ", parts);
+        if (history.LastPrime(m.Size) is { } last) parts.Add($"ca. {last.RunTimes.Average() * m.Runs + 2:0}s");
+        parts.Add($"{m.Size} × {m.Runs} Durchläufe");
+        parts.Add(need >= 1UL << 30 ? $"Speicher {need / 1e9:0.0} GB" : $"Speicher {need / 1e6:0} MB");
+        if (need + MemoryMargin > SystemInfo.AvailableMemory) parts.Add("Nicht genügend freier Arbeitsspeicher");
+        ModeText.Text = string.Join(" · ", parts);
         if (!running)
         {
             double best = history.BestPrime(m.Size);
-            BestText.Text = best > 0 ? $"{m.Size} の自己ベスト {best:0.000} 秒" : "";
+            BestText.Text = best > 0 ? $"{m.Size} – persönlicher Bestwert {best:0.000} s" : "";
         }
-        HistoryNote.Text = $"{m.Name} ・ {m.Size} ・ 秒（小さいほど速い、×は不安定）";
+        HistoryNote.Text = $"{m.Name} · {m.Size} · s (niedriger ist schneller, × = instabil)";
         HistoryChart.Show(history.Runs.Where(r => r.IsPyPrime && r.Size == m.Size));
         HistoryList.ItemsSource = history.Runs.Where(r => r.IsPyPrime).Reverse().ToList();
         ClearButton.IsEnabled = history.Runs.Any(r => r.IsPyPrime) && !running;
@@ -269,11 +269,11 @@ public sealed partial class PrimePage : Page
     {
         if (!settings.CautionAccepted)
         {
-            var dialog = Dialog("テストの前に", string.Join("\n\n",
-                "テストは CPU とメモリーに負荷をかけます。OC 設定が不安定だと、PC がフリーズしたり突然再起動したりすることがあります。",
-                "作業中のファイルを保存してから実行してください。",
-                "このアプリは温度を表示できません。冷却に不安がある場合は、別のツールで温度を見ながら実行してください。"),
-                "理解して開始", "キャンセル");
+            var dialog = Dialog("Vor dem Test", string.Join("\n\n",
+                "Der Test belastet CPU und Arbeitsspeicher. Bei instabilen OC-Einstellungen kann der PC einfrieren oder unerwartet neu starten.",
+                "Speichern Sie alle geöffneten Dateien, bevor Sie den Test starten.",
+                "Diese Anwendung zeigt keine Temperaturen an. Wenn Sie Zweifel an der Kühlung haben, überwachen Sie die Temperaturen während des Tests mit einem separaten Tool."),
+                "Verstanden – starten", "Abbrechen");
             if (await dialog.ShowAsync() != ContentDialogResult.Primary) return false;
             settings.CautionAccepted = true;
             settings.Save();
@@ -281,9 +281,9 @@ public sealed partial class PrimePage : Page
         ulong need = PyPrime.SieveBytes(m.Size) + MemoryMargin, free = SystemInfo.AvailableMemory;
         if (need > free)
         {
-            await Dialog("空きメモリーが足りません",
-                $"PYPrime {m.Size} には約 {need / 1e9:0.0} GB の空きメモリーが必要ですが、いまは {free / 1e9:0.0} GB です。ほかのアプリを閉じるか、小さいモードを選んでください。",
-                null, "閉じる").ShowAsync();
+            await Dialog("Nicht genügend freier Arbeitsspeicher",
+                $"PYPrime {m.Size} benötigt etwa {need / 1e9:0.0} GB freien Arbeitsspeicher; verfügbar sind derzeit {free / 1e9:0.0} GB. Schließen Sie andere Anwendungen oder wählen Sie einen kleineren Testmodus.",
+                null, "Schließen").ShowAsync();
             return false;
         }
         return true;
@@ -305,7 +305,7 @@ public sealed partial class PrimePage : Page
         Begin(m);
 
         int exit;
-        try { exit = await pyprime.RunAsync(m.Size, m.Runs, lp, OnEvent, () => Stage("PYPrime の準備中")); }
+        try { exit = await pyprime.RunAsync(m.Size, m.Runs, lp, OnEvent, () => Stage("PYPrime wird vorbereitet")); }
         catch (Exception e) when (e is System.ComponentModel.Win32Exception or IOException) { exit = -1; error ??= "start"; }
 
         History.ClearRunning();
@@ -314,18 +314,18 @@ public sealed partial class PrimePage : Page
         if (stopRequested && error == null && !hung) Cancelled();
         else
         {
-            PhaseText.Text = "ハードウェアエラーを確認中";
+            PhaseText.Text = "Hardwarefehler werden geprüft";
             await Task.Delay(1500);
             var whea = await Task.Run(() => SystemInfo.HardwareErrorsSince(run.Time));
             Finish(exit, whea);
         }
         running = false;
         RunningChanged?.Invoke();
-        RunButton.Content = "テスト開始";
+        RunButton.Content = "Test starten";
         RunButton.Style = (Style)Application.Current.Resources["AccentButtonStyle"];
         ModeBar.IsEnabled = true;
         Progress.Opacity = 0;
-        if (history.Problem is { } problem) ShowNotice(InfoBarSeverity.Warning, "履歴", problem);
+        if (history.Problem is { } problem) ShowNotice(InfoBarSeverity.Warning, "Verlauf", problem);
         ShowMode();
     }
 
@@ -349,20 +349,20 @@ public sealed partial class PrimePage : Page
             Library = "PYPrime 2.2", Note = NoteBox.Text.Trim(),
         };
 
-        RunButton.Content = "停止";
+        RunButton.Content = "Stoppen";
         RunButton.Style = (Style)Application.Current.Resources["DefaultButtonStyle"];
         ModeBar.IsEnabled = ClearButton.IsEnabled = false;
         CopyButton.Visibility = Visibility.Collapsed;
         ScoreText.Text = "--";
-        AutomationProperties.SetName(ScoreBlock, "平均タイム 計測中");
+        AutomationProperties.SetName(ScoreBlock, "Durchschnittszeit wird gemessen");
         Progress.Value = 0;
         Progress.Opacity = 1;
-        PhaseText.Text = "準備中";
+        PhaseText.Text = "Wird vorbereitet";
         RunChart.Reset();
-        foreach (var c in Checks) c.Set(State.Idle, "待機中");
-        CoreCheck.Set(State.Running, $"コア {core}", "優先度「高」で実行中");
-        CoreText.Text = $"PYPrime 2.2 ・ コア {core} で実行";
-        SetVerdict(State.Running, "テスト中", "しばらくお待ちください。止めるときは「停止」を押します。");
+        foreach (var c in Checks) c.Set(State.Idle, "Wartet");
+        CoreCheck.Set(State.Running, $"Kern {core}", "Läuft mit Priorität „Hoch“");
+        CoreText.Text = $"PYPrime 2.2 · Kern {core} – Ausführung";
+        SetVerdict(State.Running, "Test läuft", "Bitte warten. Klicken Sie zum Abbrechen auf „Stoppen“.");
 
         quiet.Restart();
         hangTimer.Start();
@@ -375,11 +375,11 @@ public sealed partial class PrimePage : Page
         switch (e.Kind)
         {
             case "step":
-                if (!started || e.Step == 1) Stage($"PYPrime の {e.Run} 回目");
+                if (!started || e.Step == 1) Stage($"PYPrime – Durchlauf {e.Run}");
                 started = true;
-                PhaseText.Text = mode.Runs > 1 ? $"{e.Run} / {mode.Runs} 回目を計算中" : "計算中";
+                PhaseText.Text = mode.Runs > 1 ? $"{e.Run} / {mode.Runs} – Durchlauf wird berechnet" : "Berechnung läuft";
                 Progress.Value = Math.Min(1, (e.Run - 1 + e.Step / 10.0) / mode.Runs);
-                ValidCheck.Set(State.Running, "確認中");
+                ValidCheck.Set(State.Running, "Wird geprüft");
                 break;
 
             case "run":
@@ -390,14 +390,14 @@ public sealed partial class PrimePage : Page
                 {
                     invalidRun = e.Run;
                     RunChart.Headline = "INVALID";
-                    RunChart.Note = $"{e.Run} 回目";
+                    RunChart.Note = $"Durchlauf {e.Run}";
                     break;
                 }
                 times.Add(e.Seconds);
                 double score = PyPrime.Score(times);
                 ScoreText.Text = score.ToString("0.000");
-                RunChart.Headline = $"{e.Seconds:0.000} 秒";
-                RunChart.Note = $"{e.Run} 回目";
+                RunChart.Headline = $"{e.Seconds:0.000} s";
+                RunChart.Note = $"Durchlauf {e.Run}";
                 break;
         }
     }
@@ -423,92 +423,92 @@ public sealed partial class PrimePage : Page
 
     void Cancelled()
     {
-        PhaseText.Text = "停止しました";
+        PhaseText.Text = "Abgebrochen";
         foreach (var c in Checks)
-            if (c.State is State.Running or State.Idle) c.Set(State.Idle, "未実行");
-        CoreCheck.Set(State.Idle, $"コア {core}", "Windows が選んだ最速のコア");
-        SetVerdict(State.Idle, "停止しました", "この回は記録していません。");
+            if (c.State is State.Running or State.Idle) c.Set(State.Idle, "Nicht ausgeführt");
+        CoreCheck.Set(State.Idle, $"Kern {core}", "Von Windows ausgewählter schnellster Kern");
+        SetVerdict(State.Idle, "Abgebrochen", "Dieser Durchlauf wurde nicht gespeichert.");
     }
 
     void Finish(int exit, HardwareErrors? whea)
     {
-        CoreCheck.Set(State.Idle, $"コア {core}", "Windows が選んだ最速のコア");
+        CoreCheck.Set(State.Idle, $"Kern {core}", "Von Windows ausgewählter schnellster Kern");
         if (error != null)
         {
-            PhaseText.Text = "実行できません";
-            foreach (var c in Checks) c.Set(State.Idle, "未実行");
-            SetVerdict(State.Warn, "PYPrime を実行できませんでした",
-                "PYPrime が起動しないか、応答しませんでした。セキュリティソフトに止められていないか確認し、アプリを再インストールしてください。");
+            PhaseText.Text = "Ausführung nicht möglich";
+            foreach (var c in Checks) c.Set(State.Idle, "Nicht ausgeführt");
+            SetVerdict(State.Warn, "PYPrime konnte nicht ausgeführt werden",
+                "PYPrime konnte nicht gestartet werden oder reagiert nicht. Prüfen Sie, ob Ihre Sicherheitssoftware das Programm blockiert hat, und installieren Sie die Anwendung gegebenenfalls neu.");
             return;
         }
 
         bool completed = invalidRun > 0 || times.Count >= mode.Runs;
         bool crashed = !completed && (hung || Engine.IsComputeFault(exit));
         var problems = new List<string>();
-        if (invalidRun > 0) problems.Add($"{invalidRun} 回目の計算結果が正しくありません（INVALID）。");
-        if (hung) problems.Add("計算が途中で止まり、応答しなくなりました。");
-        else if (crashed) problems.Add($"PYPrime が異常終了しました（コード 0x{exit:X8}）。メモリーや CPU の計算ミスで起きる落ち方です。");
-        if (whea?.Cpu > 0) problems.Add($"Windows がメモリー・CPU のハードウェアエラーを {whea.Cpu} 件記録しました。");
+        if (invalidRun > 0) problems.Add($"Falsches Ergebnis in Durchlauf {invalidRun} (INVALID).");
+        if (hung) problems.Add("Die Berechnung wurde angehalten und reagiert nicht mehr.");
+        else if (crashed) problems.Add($"PYPrime wurde unerwartet beendet (Code 0x{exit:X8}). Ursache können Rechenfehler von Arbeitsspeicher oder CPU sein.");
+        if (whea?.Cpu > 0) problems.Add($"Windows hat {whea.Cpu} Speicher-/CPU-Hardwarefehler protokolliert.");
 
-        if (whea == null) WheaCheck.Set(State.Idle, "確認不可", "イベントログを読み取れません");
-        else if (whea.Cpu > 0) WheaCheck.Set(State.Fail, $"{whea.Cpu} 件", "メモリー・CPU のエラー");
-        else if (whea.Pcie > 0) WheaCheck.Set(State.Warn, $"PCIe {whea.Pcie} 件", "グラフィックボードや SSD 由来のことが多く、メモリーの OC とは無関係な場合があります");
-        else WheaCheck.Set(State.Pass, "なし", "テスト中の WHEA 記録");
+        if (whea == null) WheaCheck.Set(State.Idle, "Prüfung nicht möglich", "Das Ereignisprotokoll kann nicht gelesen werden");
+        else if (whea.Cpu > 0) WheaCheck.Set(State.Fail, $"{whea.Cpu} Fehler", "Speicher-/CPU-Fehler");
+        else if (whea.Pcie > 0) WheaCheck.Set(State.Warn, $"PCIe {whea.Pcie} Fehler", "Stammen häufig von Grafikkarte oder SSD und stehen möglicherweise nicht mit dem Speicher-OC in Verbindung.");
+        else WheaCheck.Set(State.Pass, "Keine", "WHEA-Einträge während des Tests");
 
         if (!completed && problems.Count == 0)
         {
-            PhaseText.Text = "中断されました";
+            PhaseText.Text = "Unterbrochen";
             foreach (var c in Checks)
-                if (c.State is State.Running or State.Idle) c.Set(State.Idle, "未実行");
-            SetVerdict(State.Warn, "テストが中断されました",
-                $"PYPrime が途中で終了しました（コード 0x{exit:X8}）。セキュリティソフトが止めた可能性があります。この回は記録していません。");
+                if (c.State is State.Running or State.Idle) c.Set(State.Idle, "Nicht ausgeführt");
+            SetVerdict(State.Warn, "Der Test wurde unterbrochen",
+                $"PYPrime wurde vorzeitig beendet (Code 0x{exit:X8}). Möglicherweise wurde es von der Sicherheitssoftware blockiert. Dieser Durchlauf wurde nicht gespeichert.");
             return;
         }
 
-        if (invalidRun > 0) ValidCheck.Set(State.Fail, "INVALID", $"{invalidRun} 回目で答えが違いました");
-        else if (completed) ValidCheck.Set(State.Pass, "すべて VALID", $"{times.Count} 回とも正しい答え");
-        else ValidCheck.Set(State.Fail, "中断", "途中で終了したため確認できません");
+        if (invalidRun > 0) ValidCheck.Set(State.Fail, "INVALID", $"Falsches Ergebnis in Durchlauf {invalidRun}");
+        else if (completed) ValidCheck.Set(State.Pass, "Alle Ergebnisse VALID", $"{times.Count} Durchläufe mit korrektem Ergebnis");
+        else ValidCheck.Set(State.Fail, "Unterbrochen", "Keine Prüfung möglich, da der Lauf vorzeitig beendet wurde");
 
         double spread = 0;
-        if (invalidRun > 0) SpreadCheck.Set(State.Idle, "未確認", "答えが違ったため比べていません");
+        if (invalidRun > 0) SpreadCheck.Set(State.Idle, "Nicht geprüft", "Kein Vergleich, da ein Ergebnis falsch war");
         else if (times.Count >= 2)
         {
             double mean = times.Average();
             spread = Math.Sqrt(times.Sum(t => (t - mean) * (t - mean)) / times.Count) / mean * 100;
             SpreadCheck.Set(spread <= SpreadLimit ? State.Pass : State.Warn, $"±{spread:0.0}%",
-                spread <= SpreadLimit ? $"{times.Min():0.000} ～ {times.Max():0.000} 秒" : "ほかのアプリの負荷や温度の影響があります");
+                spread <= SpreadLimit ? $"{times.Min():0.000}–{times.Max():0.000} s" : "Andere Anwendungen oder Temperaturen können die Messung beeinflussen.");
         }
-        else SpreadCheck.Set(State.Idle, times.Count == 1 ? "1回のみ" : "未確認", times.Count == 1 ? "回数が1回のため比べられません" : null);
+        else SpreadCheck.Set(State.Idle, times.Count == 1 ? "Nur ein Durchlauf" : "Nicht geprüft", times.Count == 1 ? "Bei nur einem Durchlauf ist kein Vergleich möglich" : null);
 
         run.RunTimes = [.. times];
         run.Seconds = invalidRun > 0 ? 0 : PyPrime.Score(times);
         ScoreText.Text = run.Seconds > 0 ? run.Seconds.ToString("0.000") : "--";
-        AutomationProperties.SetName(ScoreBlock, run.Seconds > 0 ? $"平均タイム {run.Seconds:0.000} 秒" : "平均タイム なし");
-        PhaseText.Text = crashed ? "異常終了しました" : "完了";
+        AutomationProperties.SetName(ScoreBlock, run.Seconds > 0 ? $"Durchschnittszeit {run.Seconds:0.000} s" : "Keine Durchschnittszeit");
+        PhaseText.Text = crashed ? "Unerwartet beendet" : "Abgeschlossen";
 
         if (problems.Count > 0)
         {
             run.Verdict = State.Fail;
             run.Summary = string.Join(" ", problems);
-            SetVerdict(State.Fail, "不安定：エラーを検出しました", run.Summary + " メモリーの OC 設定を緩めてください。");
+            SetVerdict(State.Fail, "Instabil: Fehler erkannt", run.Summary + " Lockern Sie die Speicher-OC-Einstellungen.");
         }
         else if (spread > SpreadLimit)
         {
             run.Verdict = State.Warn;
-            run.Summary = $"タイムのばらつきが大きい（±{spread:0.0}%）。";
-            SetVerdict(State.Warn, "要確認：タイムがばらついています",
-                "答えはすべて正しいものの、タイムが安定しませんでした。ほかのアプリを閉じてから、もう一度実行してください。");
+            run.Summary = $"Große Laufzeitschwankung (±{spread:0.0} %).";
+            SetVerdict(State.Warn, "Prüfung erforderlich: Laufzeiten schwanken",
+                "Alle Ergebnisse sind korrekt, aber die Laufzeiten sind nicht stabil. Schließen Sie andere Anwendungen und wiederholen Sie den Test.");
         }
         else
         {
             run.Verdict = State.Pass;
-            run.Summary = $"エラーなし、{run.Seconds:0.000} 秒";
+            run.Summary = $"Keine Fehler, {run.Seconds:0.000} s";
             double best = history.BestPrime(run.Size);
             string delta = best <= 0 ? ""
-                : run.Seconds < best ? $"自己ベストを {best - run.Seconds:0.000} 秒更新しました。"
-                : $"自己ベスト比 {(run.Seconds / best - 1) * 100:+0.0;-0.0}%。";
-            SetVerdict(State.Pass, $"エラーは見つかりませんでした（{run.Seconds:0.000} 秒）",
-                delta + "PYPrime は短時間のベンチマークなので、メモリーの安定性は長時間のテストでも確認してください。");
+                : run.Seconds < best ? $"Persönlichen Bestwert um {best - run.Seconds:0.000} s verbessert."
+                : $"Abweichung zum persönlichen Bestwert: {(run.Seconds / best - 1) * 100:+0.0;-0.0} %.";
+            SetVerdict(State.Pass, $"Keine Fehler gefunden ({run.Seconds:0.000} s)",
+                delta + "PYPrime ist ein Kurzbenchmark. Prüfen Sie die Speicherstabilität zusätzlich mit einem längeren Test.");
         }
         if (record)
         {

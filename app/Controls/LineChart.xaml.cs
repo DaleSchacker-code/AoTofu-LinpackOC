@@ -39,7 +39,7 @@ public sealed partial class LineChart : UserControl
     /// <summary>X at the left edge; 0 for elapsed time, 1 for run numbers.</summary>
     public double XMin { get; set; }
     public string OriginLabel { get; set; } = "0";
-    public Func<double, string> XLabel { get; set; } = x => $"{x:0.0} 秒";
+    public Func<double, string> XLabel { get; set; } = x => $"{x:0.0} s";
 
     public void Reset()
     {

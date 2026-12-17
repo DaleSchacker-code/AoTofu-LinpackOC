@@ -1,0 +1,49 @@
+LINPACK OC – Lizenzvereinbarung
+
+Bitte lesen Sie diese Vereinbarung, bevor Sie die Software installieren oder verwenden. Mit der Installation oder Verwendung der Software erklären Sie sich mit dieser Vereinbarung einverstanden.
+
+1. Nutzungserlaubnis
+
+Diese Software darf von Privatpersonen und Unternehmen kostenlos verwendet werden. Der eigenständige Quellcode dieses Projekts wird unter der MIT-Lizenz veröffentlicht (https://github.com/AoTofu/LinpackOC). Soweit die MIT-Lizenz Anwendung findet, haben deren Bedingungen Vorrang vor dieser Vereinbarung.
+
+2. Hinweise zu Belastungstests
+
+Diese Software belastet CPU und Arbeitsspeicher unter Umständen maximal. Abhängig von Overclocking- und Spannungseinstellungen sowie der Kühlung kann dies zu Systemstillstand, unerwarteten Neustarts, Datenverlust, vorzeitigem Verschleiß oder Schäden an der Hardware führen. Speichern Sie Ihre Arbeit und stellen Sie eine ausreichende Kühlung sicher, bevor Sie einen Test starten. Diese Software zeigt keine Temperaturen an.
+
+3. Gewährleistungsausschluss
+
+Die Software wird „wie besehen“ bereitgestellt. Es wird keinerlei ausdrückliche oder stillschweigende Gewährleistung übernommen, insbesondere nicht hinsichtlich der Marktgängigkeit, der Eignung für einen bestimmten Zweck, der Nichtverletzung von Rechten Dritter oder der Richtigkeit der Testergebnisse. Die Meldung „Keine Fehler gefunden“ stellt keine Garantie für einen stabilen Langzeitbetrieb dar.
+
+4. Haftungsbeschränkung
+
+Soweit gesetzlich zulässig, haften der Autor dieser Software und die Rechteinhaber der enthaltenen Drittsoftware (einschließlich Microsoft Corporation) nicht für Schäden, die aus der Verwendung oder der fehlenden Verwendbarkeit der Software entstehen. Dies umfasst insbesondere Datenverlust, Hardwaredefekte und entgangenen Gewinn.
+
+5. Unzulässige Handlungen
+
+Soweit nicht ausdrücklich durch geltendes Recht oder die jeweilige Komponentenlizenz gestattet, ist es untersagt, enthaltene Drittkomponenten (z. B. Windows App SDK):
+- zurückzuentwickeln, zu dekompilieren oder zu disassemblieren,
+- technische Beschränkungen zu umgehen,
+- Urheberrechts- oder Lizenzhinweise zu entfernen,
+- einzeln zu verkaufen, zu vermieten oder zu verleasen.
+
+Die Software darf außerdem nicht zu rechtswidrigen Zwecken verwendet werden.
+
+6. Drittsoftware
+
+Diese Software enthält Drittsoftware, für die jeweils eigene Lizenzbedingungen gelten. Die vollständigen Lizenztexte befinden sich in der Datei THIRD-PARTY-NOTICES.txt im Installationsverzeichnis.
+
+- OpenBLAS (BSD 3-Clause License)
+- LAPACK (modifizierte BSD-Lizenz)
+- .NET Runtime (MIT License)
+- Windows App SDK (Microsoft Software License Terms)
+- PYPrime 2.2 (MIT License, Jaakko P.) einschließlich Python 3.8 Runtime (Python Software Foundation License), libffi (MIT License) und Visual-C++-Runtime
+
+Informationen zur Verarbeitung von Nutzungsdaten durch das Windows App SDK finden Sie in der Datenschutzerklärung von Microsoft: https://aka.ms/privacy
+
+7. Datenverarbeitung
+
+Diese Software speichert Testergebnisse und Einstellungen ausschließlich auf dem verwendeten PC unter %LOCALAPPDATA%\LinpackOC. Die Software überträgt diese Daten nicht über das Internet.
+
+8. Exportkontrolle
+
+Bei der Verwendung oder Ausfuhr dieser Software sind alle geltenden exportrechtlichen Vorschriften einzuhalten.

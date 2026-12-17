@@ -13,17 +13,17 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <TitleBar x:Name="AppTitleBar" Title="Linpack OC" Subtitle="安定性テスト">
+        <TitleBar x:Name="AppTitleBar" Title="Linpack OC" Subtitle="Stabilitätstest">
             <TitleBar.IconSource>
                 <ImageIconSource ImageSource="ms-appx:///Assets/app.png" />
             </TitleBar.IconSource>
         </TitleBar>
         <SelectorBar x:Name="TestBar" Grid.Row="1" Margin="20,0,20,4" SelectionChanged="TestBar_SelectionChanged"
-                     AutomationProperties.Name="テストの種類">
-            <SelectorBarItem x:Name="LinpackTab" Text="LINPACK（CPU の安定性）"
-                             ToolTipService.ToolTip="全コアで LINPACK を解き、CPU の OC が安定しているかを判定します" />
-            <SelectorBarItem x:Name="PrimeTab" Text="PYPrime（メモリーの速さ）"
-                             ToolTipService.ToolTip="公式の PYPrime 2.2 で、メモリーのレイテンシーを測ります" />
+                     AutomationProperties.Name="Testtyp">
+            <SelectorBarItem x:Name="LinpackTab" Text="LINPACK (CPU-Stabilität)"
+                             ToolTipService.ToolTip="Führt LINPACK auf allen Kernen aus und prüft die Stabilität des CPU-Overclockings." />
+            <SelectorBarItem x:Name="PrimeTab" Text="PYPrime (Speicherleistung)"
+                             ToolTipService.ToolTip="Misst die Speicherlatenz mit dem offiziellen PYPrime 2.2." />
         </SelectorBar>
         <local:MainPage x:Name="Page" Grid.Row="2" />
         <local:PrimePage x:Name="Prime" Grid.Row="2" Visibility="Collapsed" />

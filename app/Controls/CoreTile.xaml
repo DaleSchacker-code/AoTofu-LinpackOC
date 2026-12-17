@@ -15,7 +15,7 @@
                 <TextBlock x:Name="NameText" Style="{StaticResource Caption2}" />
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6">
                     <Ellipse x:Name="Dot" Width="8" Height="8" VerticalAlignment="Center" Fill="{ThemeResource ControlStrongFillColorDefaultBrush}" />
-                    <TextBlock x:Name="StateText" Style="{StaticResource CaptionTextBlockStyle}" Text="待機" />
+                    <TextBlock x:Name="StateText" Style="{StaticResource CaptionTextBlockStyle}" Text="Wartet" />
                 </StackPanel>
             </Grid>
             <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="4">

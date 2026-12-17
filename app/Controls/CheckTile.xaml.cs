@@ -11,7 +11,7 @@ public sealed partial class CheckTile : UserControl
     {
         InitializeComponent();
         Dot.Fill = Theme.Brush(State.Idle);
-        ValueText.Text = "未実行";
+        ValueText.Text = "Nicht ausgeführt";
     }
 
     public string Label { get => LabelText.Text; set => LabelText.Text = value; }

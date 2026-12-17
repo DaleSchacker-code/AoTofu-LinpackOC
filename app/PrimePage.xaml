@@ -43,33 +43,33 @@
                             <TextBlock x:Name="CoreText" Style="{StaticResource Caption2}" Text="PYPrime 2.2" TextTrimming="CharacterEllipsis" />
                         </StackPanel>
                         <StackPanel Grid.Row="1" VerticalAlignment="Center" Spacing="8" Margin="0,24">
-                            <StackPanel x:Name="ScoreBlock" HorizontalAlignment="Center" Spacing="2" AutomationProperties.Name="平均タイム 未計測">
+                            <StackPanel x:Name="ScoreBlock" HorizontalAlignment="Center" Spacing="2" AutomationProperties.Name="Durchschnittszeit – nicht gemessen">
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6">
                                     <TextBlock x:Name="ScoreText" Text="--" FontSize="64" FontWeight="SemiBold" VerticalAlignment="Bottom" />
-                                    <TextBlock Text="秒" FontSize="22" Margin="0,0,0,12" VerticalAlignment="Bottom"
+                                    <TextBlock Text="s" FontSize="22" Margin="0,0,0,12" VerticalAlignment="Bottom"
                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                 </StackPanel>
-                                <TextBlock Text="平均タイム・小さいほど速い" Style="{StaticResource Caption2}" HorizontalAlignment="Center" />
+                                <TextBlock Text="Durchschnittszeit – je niedriger, desto schneller" Style="{StaticResource Caption2}" HorizontalAlignment="Center" />
                                 <TextBlock x:Name="BestText" Style="{StaticResource Caption2}" HorizontalAlignment="Center" />
                             </StackPanel>
-                            <TextBlock x:Name="PhaseText" HorizontalAlignment="Center" Text="準備完了" Style="{StaticResource BodyTextBlockStyle}"
+                            <TextBlock x:Name="PhaseText" HorizontalAlignment="Center" Text="Bereit" Style="{StaticResource BodyTextBlockStyle}"
                                        TextAlignment="Center" TextWrapping="Wrap" Margin="0,8,0,0" />
-                            <ProgressBar x:Name="Progress" Maximum="1" Opacity="0" AutomationProperties.Name="テストの進み具合" />
+                            <ProgressBar x:Name="Progress" Maximum="1" Opacity="0" AutomationProperties.Name="Testfortschritt" />
                         </StackPanel>
                         <StackPanel Grid.Row="2" Spacing="12" MaxWidth="560">
                             <StackPanel Spacing="2">
                                 <SelectorBar x:Name="ModeBar" HorizontalAlignment="Center" SelectionChanged="ModeBar_SelectionChanged"
-                                             AutomationProperties.Name="テストの大きさ">
-                                    <SelectorBarItem Text="クイック" ToolTipService.ToolTip="1B を3回。手早く確認します" />
-                                    <SelectorBarItem Text="標準" IsSelected="True" ToolTipService.ToolTip="2B を7回。PYPrime の既定の設定で、ほかの人のスコアと比べられます" />
-                                    <SelectorBarItem Text="高負荷" ToolTipService.ToolTip="32B を1回。約4 GB のメモリーを使います" />
+                                             AutomationProperties.Name="Testgröße">
+                                    <SelectorBarItem Text="Schnell" ToolTipService.ToolTip="1B, 3 Durchläufe. Schneller Kurztest." />
+                                    <SelectorBarItem Text="Standard" IsSelected="True" ToolTipService.ToolTip="2B, 7 Durchläufe. Standardeinstellung von PYPrime; Ergebnisse sind mit anderen vergleichbar." />
+                                    <SelectorBarItem Text="Hohe Last" ToolTipService.ToolTip="32B, 1 Durchlauf. Benötigt etwa 4 GB Arbeitsspeicher." />
                                 </SelectorBar>
                                 <TextBlock x:Name="ModeText" Style="{StaticResource Caption2}" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" />
                             </StackPanel>
                             <Button x:Name="RunButton" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Stretch" Height="52" CornerRadius="8"
-                                    FontSize="16" FontWeight="SemiBold" Content="テスト開始" Click="RunButton_Click" />
-                            <TextBox x:Name="NoteBox" PlaceholderText="メモリー設定のメモ（例: 6000 CL28、tRFC 400）" MaxLength="60"
-                                     AutomationProperties.Name="メモリー設定のメモ" ToolTipService.ToolTip="次のテスト結果と一緒に記録されます" />
+                                    FontSize="16" FontWeight="SemiBold" Content="Test starten" Click="RunButton_Click" />
+                            <TextBox x:Name="NoteBox" PlaceholderText="Notiz zu den Speichereinstellungen (z. B. 6000 CL28, tRFC 400)" MaxLength="60"
+                                     AutomationProperties.Name="Notiz zu den Speichereinstellungen" ToolTipService.ToolTip="Wird zusammen mit dem nächsten Testergebnis gespeichert." />
                         </StackPanel>
                     </Grid>
                 </Grid>
@@ -101,23 +101,23 @@
                                 <ProgressRing x:Name="Ring" Width="44" Height="44" IsActive="False" />
                             </Grid>
                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                <TextBlock x:Name="VerdictTitle" Style="{StaticResource SubtitleTextBlockStyle}" Text="まだテストしていません" TextWrapping="Wrap"
+                                <TextBlock x:Name="VerdictTitle" Style="{StaticResource SubtitleTextBlockStyle}" Text="Noch kein Test ausgeführt" TextWrapping="Wrap"
                                            AutomationProperties.LiveSetting="Assertive" />
                                 <TextBlock x:Name="VerdictDetail" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" IsTextSelectionEnabled="True"
-                                           Text="PYPrime は、素数の計算でメモリーの速さ（レイテンシー）を測るベンチマークです。メモリーの OC やタイミング調整の効果を確かめられます。" />
+                                           Text="PYPrime ist ein Benchmark, der anhand der Berechnungszeit von Primzahlen die Speicherleistung (Latenz) misst. Damit lässt sich der Effekt von Speicher-Overclocking und Timing-Anpassungen überprüfen." />
                             </StackPanel>
-                            <Button x:Name="CopyButton" Grid.Column="2" Content="結果をコピー" VerticalAlignment="Top" Visibility="Collapsed"
-                                    Click="CopyButton_Click" ToolTipService.ToolTip="掲示板やメモに貼り付けられる文章でコピーします" />
+                            <Button x:Name="CopyButton" Grid.Column="2" Content="Ergebnis kopieren" VerticalAlignment="Top" Visibility="Collapsed"
+                                    Click="CopyButton_Click" ToolTipService.ToolTip="Kopiert das Ergebnis in einem Format zum Einfügen in Foren oder Notizen." />
                         </Grid>
                         <Grid x:Name="CheckGrid" ColumnSpacing="12" RowSpacing="12">
-                            <c:CheckTile x:Name="ValidCheck" Label="計算結果" Hint="毎回の答えが正しいか"
-                                         ToolTipService.ToolTip="PYPrime は毎回、見つけた最大の素数が正しいかを確かめます。1回でも違えば（INVALID）、メモリーか CPU が計算を間違えています。" />
-                            <c:CheckTile x:Name="SpreadCheck" Label="タイムのばらつき" Hint="各回のタイムの差"
-                                         ToolTipService.ToolTip="同じ計算なので、各回のタイムはほぼ同じになるはずです。大きくばらつくときは、ほかのアプリの負荷や温度による速度低下が混ざっています。" />
-                            <c:CheckTile x:Name="CoreCheck" Label="実行コア" Hint="自動で選んだコア"
-                                         ToolTipService.ToolTip="Windows が最も速いと判定しているコア（Ryzen の「星付きコア」、Intel では P コア）で、優先度を高くして実行します。" />
-                            <c:CheckTile x:Name="WheaCheck" Label="ハードウェアエラー" Hint="Windows の WHEA ログを確認"
-                                         ToolTipService.ToolTip="テスト中に Windows が記録したハードウェアエラーを数えます。メモリーや CPU の訂正エラーは不安定のサインです。" />
+                            <c:CheckTile x:Name="ValidCheck" Label="Berechnungsergebnis" Hint="Prüft die Richtigkeit jedes Ergebnisses"
+                                         ToolTipService.ToolTip="PYPrime prüft bei jedem Durchlauf, ob die gefundene größte Primzahl korrekt ist. Schon ein falsches Ergebnis (INVALID) weist auf einen Rechenfehler von Arbeitsspeicher oder CPU hin." />
+                            <c:CheckTile x:Name="SpreadCheck" Label="Zeitabweichung" Hint="Zeitunterschiede zwischen den Durchläufen"
+                                         ToolTipService.ToolTip="Da dieselbe Berechnung ausgeführt wird, sollten die Laufzeiten nahezu gleich sein. Große Abweichungen können durch andere Anwendungen oder temperaturbedingte Drosselung entstehen." />
+                            <c:CheckTile x:Name="CoreCheck" Label="Verwendeter Kern" Hint="Automatisch ausgewählter Kern"
+                                         ToolTipService.ToolTip="Der Test läuft mit hoher Priorität auf dem von Windows als schnellsten eingestuften Kern (bei Ryzen ein bevorzugter Kern, bei Intel ein P-Kern)." />
+                            <c:CheckTile x:Name="WheaCheck" Label="Hardwarefehler" Hint="Prüft das Windows-WHEA-Protokoll"
+                                         ToolTipService.ToolTip="Zählt die von Windows während des Tests protokollierten Hardwarefehler. Korrigierte Speicher- oder CPU-Fehler sind ein Hinweis auf Instabilität." />
                         </Grid>
                     </StackPanel>
                 </Border>
@@ -125,8 +125,8 @@
                 <!-- live charts -->
                 <Grid x:Name="ChartGrid" Grid.Row="1" ColumnSpacing="16" RowSpacing="16">
                     <Border x:Name="RunCard" Style="{StaticResource Card}" Padding="16">
-                        <c:LineChart x:Name="RunChart" Title="各回のタイム" Unit="秒" ValueFormat="0.000" ZeroBased="False" EmptyMin="0" EmptyMax="10"
-                                     XMin="1" OriginLabel="1 回目" />
+                        <c:LineChart x:Name="RunChart" Title="Laufzeit pro Durchlauf" Unit="s" ValueFormat="0.000" ZeroBased="False" EmptyMin="0" EmptyMax="10"
+                                     XMin="1" OriginLabel="Durchlauf 1" />
                     </Border>
                 </Grid>
             </Grid>
@@ -140,10 +140,10 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <StackPanel Orientation="Horizontal" Spacing="12">
-                            <TextBlock Text="タイムの推移" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" />
+                            <TextBlock Text="Zeitverlauf" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" />
                             <TextBlock x:Name="HistoryNote" Style="{StaticResource Caption2}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                         </StackPanel>
-                        <Button x:Name="ClearButton" Grid.Column="1" Content="履歴を消去" Click="ClearButton_Click" />
+                        <Button x:Name="ClearButton" Grid.Column="1" Content="Verlauf löschen" Click="ClearButton_Click" />
                     </Grid>
                     <Grid x:Name="HistoryGrid" ColumnSpacing="24" RowSpacing="16">
                         <c:HistoryChart x:Name="HistoryChart" />
@@ -157,14 +157,14 @@
                                     <ColumnDefinition Width="72" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Text="日時" Style="{StaticResource Caption2}" />
-                                <TextBlock Grid.Column="1" Text="判定" Style="{StaticResource Caption2}" />
-                                <TextBlock Grid.Column="2" Text="タイム" Style="{StaticResource Caption2}" TextAlignment="Right" />
-                                <TextBlock Grid.Column="3" Text="サイズ" Margin="8,0,0,0" Style="{StaticResource Caption2}" />
-                                <TextBlock Grid.Column="4" Text="実行コア" Style="{StaticResource Caption2}" TextAlignment="Right" />
-                                <TextBlock Grid.Column="5" Text="メモ" Style="{StaticResource Caption2}" />
+                                <TextBlock Text="Datum/Uhrzeit" Style="{StaticResource Caption2}" />
+                                <TextBlock Grid.Column="1" Text="Bewertung" Style="{StaticResource Caption2}" />
+                                <TextBlock Grid.Column="2" Text="Laufzeit" Style="{StaticResource Caption2}" TextAlignment="Right" />
+                                <TextBlock Grid.Column="3" Text="Größe" Margin="8,0,0,0" Style="{StaticResource Caption2}" />
+                                <TextBlock Grid.Column="4" Text="Verwendeter Kern" Style="{StaticResource Caption2}" TextAlignment="Right" />
+                                <TextBlock Grid.Column="5" Text="Notiz" Style="{StaticResource Caption2}" />
                             </Grid>
-                            <ListView x:Name="HistoryList" SelectionMode="None" Height="150" AutomationProperties.Name="PYPrime の履歴">
+                            <ListView x:Name="HistoryList" SelectionMode="None" Height="150" AutomationProperties.Name="PYPrime-Verlauf">
                                 <ListView.ItemContainerStyle>
                                     <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
                                         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
@@ -177,8 +177,8 @@
                                               AutomationProperties.Name="{x:Bind Summary}">
                                             <Grid.ContextFlyout>
                                                 <MenuFlyout>
-                                                    <MenuFlyoutItem Text="結果をコピー" Click="CopyRun_Click" />
-                                                    <MenuFlyoutItem Text="この記録を削除" Click="DeleteRun_Click" />
+                                                    <MenuFlyoutItem Text="Ergebnis kopieren" Click="CopyRun_Click" />
+                                                    <MenuFlyoutItem Text="Diesen Eintrag löschen" Click="DeleteRun_Click" />
                                                 </MenuFlyout>
                                             </Grid.ContextFlyout>
                                             <Grid.ColumnDefinitions>
@@ -206,7 +206,7 @@
                                     </DataTemplate>
                                 </ListView.ItemTemplate>
                             </ListView>
-                            <TextBlock Text="右クリックで、記録のコピーや削除ができます" Style="{StaticResource Caption2}" Margin="16,0,0,0" />
+                            <TextBlock Text="Per Rechtsklick können Sie Einträge kopieren oder löschen." Style="{StaticResource Caption2}" Margin="16,0,0,0" />
                         </StackPanel>
                     </Grid>
                 </StackPanel>
@@ -215,11 +215,11 @@
             <!-- about -->
             <StackPanel x:Name="Footer" Grid.Row="4" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="4" Margin="4,12,0,0">
                 <TextBlock x:Name="VersionText" Style="{StaticResource Caption2}" VerticalAlignment="Center" Margin="0,0,8,0" />
-                <HyperlinkButton Content="PYPrime について" Click="HelpButton_Click" />
-                <HyperlinkButton Content="データの保存先" Click="DataFolder_Click" />
-                <HyperlinkButton Content="ライセンス" Click="Licenses_Click" />
-                <HyperlinkButton Content="最新版（GitHub）" NavigateUri="https://github.com/AoTofu/LinpackOC/releases/latest"
-                                 ToolTipService.ToolTip="新しいバージョンや使い方を確認できます" />
+                <HyperlinkButton Content="Über PYPrime" Click="HelpButton_Click" />
+                <HyperlinkButton Content="Speicherort der Daten" Click="DataFolder_Click" />
+                <HyperlinkButton Content="Lizenzen" Click="Licenses_Click" />
+                <HyperlinkButton Content="Neueste Version (GitHub)" NavigateUri="https://github.com/AoTofu/LinpackOC/releases/latest"
+                                 ToolTipService.ToolTip="Hier finden Sie neue Versionen und Hinweise zur Verwendung." />
             </StackPanel>
         </Grid>
     </ScrollViewer>

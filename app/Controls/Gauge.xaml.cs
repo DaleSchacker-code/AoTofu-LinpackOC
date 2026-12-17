@@ -71,8 +71,8 @@ public sealed partial class Gauge : UserControl
         Arc.Data = f > 0.004 ? ArcPath(0, f) : null;
         Number.Text = blank ? "--" : Shown.ToString("0");
         MaxText.Text = max.ToString("#,0");
-        BestText.Text = best > 0 ? $"自己ベスト {best:0.0}" : "";
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(this, blank ? "演算性能 未計測" : $"演算性能 {Shown:0} GFLOPS");
+        BestText.Text = best > 0 ? $"Persönlicher Bestwert {best:0.0}" : "";
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(this, blank ? "Rechenleistung – nicht gemessen" : $"Rechenleistung {Shown:0} GFLOPS");
         BestTick.Data = best > 0 ? new LineGeometry { StartPoint = At(best / max, R - 14), EndPoint = At(best / max, R + 14) } : null;
     }
 

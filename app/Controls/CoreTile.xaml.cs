@@ -12,8 +12,8 @@ public sealed partial class CoreTile : UserControl
     public CoreTile(int index)
     {
         InitializeComponent();
-        NameText.Text = $"コア {index}";
-        Set(State.Idle, "待機");
+        NameText.Text = $"Kern {index}";
+        Set(State.Idle, "Wartet");
     }
 
     public void SetClock(double mhz) => ClockText.Text = (mhz / 1000).ToString("0.00");
@@ -24,7 +24,7 @@ public sealed partial class CoreTile : UserControl
         PeakMhz = 0;
         ClockText.Text = "--";
         DetailText.Text = " ";
-        Set(State.Idle, "待機");
+        Set(State.Idle, "Wartet");
     }
 
     public void Set(State state, string text)

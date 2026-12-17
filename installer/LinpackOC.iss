@@ -1,4 +1,4 @@
-; Linpack OC installer (Inno Setup 6). Built by build.ps1, which passes AppVersion and StageDir.
+; Linpack OC installer (Inno Setup 7). Built by build.ps1, which passes AppVersion and StageDir.
 ;   ISCC /DAppVersion=1.0.0 /DStageDir=..\build\app LinpackOC.iss
 
 #ifndef AppVersion
@@ -22,7 +22,7 @@ AppPublisherURL={#AppURL}
 AppSupportURL={#AppURL}/issues
 AppUpdatesURL={#AppURL}/releases
 VersionInfoVersion={#AppVersion}
-VersionInfoDescription=Linpack OC セットアップ
+VersionInfoDescription=Linpack OC Setup
 VersionInfoProductName=Linpack OC
 ; Per-user install by default, so no administrator rights are needed; the user may choose all users.
 PrivilegesRequired=lowest
@@ -36,7 +36,7 @@ UninstallDisplayIcon={app}\LinpackOC.exe
 MinVersion=10.0.17763
 ArchitecturesAllowed=x64os
 ArchitecturesInstallIn64BitMode=x64os
-LicenseFile=eula-ja.txt
+LicenseFile=eula-de.txt
 SetupIconFile=..\app\Assets\app.ico
 WizardStyle=modern dynamic
 WizardSizePercent=110
@@ -55,7 +55,7 @@ SignedUninstaller=yes
 #endif
 
 [Languages]
-Name: "ja"; MessagesFile: "compiler:Languages\Japanese.isl"
+Name: "de"; MessagesFile: "compiler:Languages\German.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
@@ -68,8 +68,8 @@ Source: "{#StageDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs c
 Type: filesandordirs; Name: "{app}\engine"
 
 [Icons]
-Name: "{autoprograms}\Linpack OC"; Filename: "{app}\LinpackOC.exe"; Comment: "CPU のOC安定性をすばやく確認"
-Name: "{autodesktop}\Linpack OC"; Filename: "{app}\LinpackOC.exe"; Comment: "CPU のOC安定性をすばやく確認"; Tasks: desktopicon
+Name: "{autoprograms}\Linpack OC"; Filename: "{app}\LinpackOC.exe"; Comment: "CPU-OC-Stabilität schnell prüfen"
+Name: "{autodesktop}\Linpack OC"; Filename: "{app}\LinpackOC.exe"; Comment: "CPU-OC-Stabilität schnell prüfen"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\LinpackOC.exe"; Description: "{cm:LaunchProgram,Linpack OC}"; Flags: nowait postinstall skipifsilent
@@ -84,8 +84,8 @@ begin
   if CurUninstallStep <> usPostUninstall then Exit;
   DataDir := ExpandConstant('{localappdata}\LinpackOC');
   if not DirExists(DataDir) then Exit;
-  if SuppressibleMsgBox('テストの履歴と設定も削除しますか？' + #13#10 + #13#10 +
-       '再インストールして使い続ける場合は「いいえ」を選んでください。' + #13#10 + DataDir,
+  if SuppressibleMsgBox('Sollen auch Testverlauf und Einstellungen gelöscht werden?' + #13#10 + #13#10 +
+       'Wenn Sie die Anwendung nur neu installieren möchten, wählen Sie „Nein“.' + #13#10 + DataDir,
        mbConfirmation, MB_YESNO or MB_DEFBUTTON2, IDNO) = IDYES then
     DelTree(DataDir, True, True, True);
 end;
